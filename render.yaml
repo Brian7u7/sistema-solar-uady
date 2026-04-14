@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: simulador-espacio-tiempo
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Sistema Solar · Tela del Espacio{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lil-gui@0.19.1/dist/lil-gui.min.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "lil-gui": "https://unpkg.com/lil-gui@0.19.1/dist/lil-gui.esm.min.js"
+            }
+        }
+    </script>
+    <style>
+        /* Estilos para las etiquetas de datos flotantes */
+        .planet-label {
+            background: rgba(0, 10, 20, 0.85);
+            border: 1px solid #00f2ff;
+            color: #e0eaff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Segoe UI', monospace;
+            font-size: 12px;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+            transition: transform 0.1s;
+        }
+        .planet-label h4 { margin: 0 0 4px 0; color: #00f2ff; text-transform: uppercase; font-size: 14px;}
+        .planet-label p { margin: 2px 0; font-size: 11px; color: #aaa; }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div id="title-panel">
+        <h1>🌌 Curvatura del Espacio-Tiempo</h1>
+    </div>
+    
+    <div id="canvas-container" style="position: relative; width: 100vw; height: 100vh;"></div>
+
+    <script type="module" src="{{ url_for('static', filename='js/orbitalData.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
